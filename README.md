@@ -1,15 +1,29 @@
 # حاسبة الوزن المثالي
 
-تطبيق بسيط بـ Python و Tkinter: تدخل الطول والوزن ويقولك وزنك مناسب، ولا محتاج تزيد أو تخس.
+اكتب طولك ووزنك واعرف وزنك مناسب، ولا محتاج تزيد أو تخس.
 
-## التشغيل
+**جرّبها:** https://USERNAME.github.io/bmi-calculator/
+
+**تشغيل نسخة Python:**
 
 ```
 python bmi_app.py
 ```
 
-محتاج Python 3 ومعاه Tkinter (على Ubuntu: `sudo apt install python3-tk`).
+> للبالغين من 18 سنة، ولا تناسب الحوامل. النتيجة تقريبية وليست تشخيصًا طبيًا.
 
-## ملاحظة
+---
 
-الحساب مبني على مؤشر كتلة الجسم (BMI) للبالغين من 18 سنة، ولا يناسب الحوامل، وهو مؤشر تقريبي مش تشخيص طبي.
+# BMI Calculator
+
+Enter your height and weight to see whether your weight is healthy, or whether you need to gain or lose. The app's interface is in Arabic.
+
+**Try it:** https://USERNAME.github.io/bmi-calculator/
+
+**Run the Python version:**
+
+```
+python bmi_app.py
+```
+
+> For adults 18 and over, not suitable during pregnancy. The result is an estimate, not a medical diagnosis.
