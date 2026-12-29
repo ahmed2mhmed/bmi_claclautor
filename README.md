@@ -2,8 +2,6 @@
 
 اكتب طولك ووزنك واعرف وزنك مناسب، ولا محتاج تزيد أو تخس.
 
-**جرّبها:** https://USERNAME.github.io/bmi-calculator/
-
 **تشغيل نسخة Python:**
 
 ```
@@ -17,8 +15,6 @@ python bmi_app.py
 # BMI Calculator
 
 Enter your height and weight to see whether your weight is healthy, or whether you need to gain or lose. The app's interface is in Arabic.
-
-**Try it:** https://USERNAME.github.io/bmi-calculator/
 
 **Run the Python version:**
 
