@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاسبة الوزن المثالي</title>
+<style>
+:root{--bg:#eaf2f0;--card:#fff;--text:#12332f;--muted:#5f7470;--line:#cfdeda;--main:#0f766e;--blue:#2563eb;--red:#c2410c;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1f1d;--card:#162d2a;--text:#e7f3f0;--muted:#9db5b0;--line:#2c4a45;--blue:#7ea6ff;--red:#fb8c55;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:16px;background:var(--bg);color:var(--text);font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+main{width:100%;max-width:380px;background:var(--card);padding:28px;border-radius:18px;text-align:center}
+h1{margin:0 0 22px;font-size:1.5rem}
+label{display:block;text-align:right;margin-bottom:14px}
+input{width:100%;margin-top:6px;padding:12px;font-size:1.2rem;text-align:center;border:2px solid var(--line);border-radius:10px;background:transparent;color:var(--text)}
+button{width:100%;padding:13px;font:bold 1.05rem inherit;font-family:inherit;border:0;border-radius:10px;background:var(--main);color:#fff;cursor:pointer}
+input:focus,button:focus-visible{outline:3px solid var(--main);outline-offset:2px}
+#status{font-size:1.8rem;font-weight:bold;margin:20px 0 6px}
+#details{white-space:pre-line;line-height:1.8;margin:0}
+small{display:block;margin-top:20px;color:var(--muted)}
+</style>
+</head>
+<body>
+<main>
+  <h1>حاسبة الوزن المثالي</h1>
+  <form id="form">
+    <label>الطول (سم)<input id="height" inputmode="decimal" required></label>
+    <label>الوزن (كجم)<input id="weight" inputmode="decimal" required></label>
+    <button>احسب</button>
+  </form>
+  <div aria-live="polite"><div id="status"></div><p id="details"></p></div>
+  <small>للبالغين من 18 سنة، ولا تناسب الحوامل. النتيجة تقريبية وليست تشخيصًا طبيًا.</small>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const read = id => Number($(id).value.trim()
+  .replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d))
+  .replace(/[٫,]/g, "."));
+
+function show(status, color, details) {
+  $("status").textContent = status;
+  $("status").style.color = `var(--${color})`;
+  $("details").textContent = details;
+}
+
+$("form").addEventListener("submit", e => {
+  e.preventDefault();
+  const h = read("height"), w = read("weight");
+  if (!(h >= 100 && h <= 250 && w >= 30 && w <= 300))
+    return show("راجع البيانات", "red", "الطول من 100 إلى 250 سم\nالوزن من 30 إلى 300 كجم");
+
+  const h2 = (h / 100) ** 2;
+  const bmi = Math.round(w / h2 * 10) / 10;
+  const low = 18.5 * h2, high = 24.9 * h2;
+  const info = `مؤشر كتلة الجسم: ${bmi}\nالوزن المناسب من ${low.toFixed(1)} إلى ${high.toFixed(1)} كجم`;
+
+  if (bmi < 18.5) show("محتاج تزيد", "blue", `حوالي ${(low - w).toFixed(1)} كجم\n${info}`);
+  else if (bmi < 25) show("وزنك مناسب", "main", info);
+  else show("محتاج تخس", "red", `حوالي ${(w - high).toFixed(1)} كجم\n${info}`);
+});
+</script>
+</body>
+</html>
